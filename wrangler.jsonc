@@ -26,7 +26,7 @@
   "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "rewards-uploads-dev" }],
 
   "env": {
-    // ── Production (`CLOUDFLARE_ENV=production npm run build && npx wrangler deploy`) ──
+    // ── Production (`npm run deploy`, or the GitHub Actions workflow) ──
     "production": {
       "name": "rewards-platform",
       "vars": {

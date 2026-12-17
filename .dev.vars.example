@@ -1,0 +1,26 @@
+# Copy to .dev.vars for local development (`cp .dev.vars.example .dev.vars`).
+# .dev.vars is git-ignored. NEVER commit real values.
+# In production set each of these with:  npx wrangler secret put <NAME> --env production
+
+# Required once, to create the first Super Admin at /admin/login ("First-time setup").
+# Use a long random string. The setup endpoint stops working as soon as one admin exists.
+ADMIN_SETUP_TOKEN=change-me-to-a-long-random-string
+
+# Cloudflare Turnstile secret. Local dev uses Cloudflare's always-pass test key.
+# Production FAILS CLOSED (logins/registrations rejected) if this is missing.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# UddoktaPay API key (sandbox key while testing). Leave empty to keep the gateway off.
+UDDOKTAPAY_API_KEY=
+
+# Shared HMAC secret for server-to-server ad-network completion callbacks (optional).
+AD_NETWORK_CALLBACK_SECRET=
+
+# Email (Resend-compatible API). Without it, codes are logged to the console in dev only.
+EMAIL_API_KEY=
+EMAIL_FROM=AdReward BD <no-reply@example.com>
+
+# SMS gateway for OTP (generic Bangladeshi SMS API: form POST api_key, senderid, number, message).
+SMS_API_URL=
+SMS_API_KEY=
+SMS_SENDER_ID=
