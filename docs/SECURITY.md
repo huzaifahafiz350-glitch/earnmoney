@@ -60,8 +60,8 @@ Never commit `.dev.vars`, `.env` files, API keys or tokens. `.gitignore` exclude
 
 ## Backups and recovery
 
-- **D1 Time Travel** keeps point-in-time history (30 days on paid plans). Restore with `npx wrangler d1 time-travel restore rewards-db --env production --timestamp <ISO time>`. Check the current bookmark first with `npx wrangler d1 time-travel info rewards-db --env production`.
-- **Exports**: schedule `npx wrangler d1 export rewards-db --remote --env production --output backup-YYYYMMDD.sql` (for example weekly, from a trusted machine or a scheduled CI job writing to private storage). Exports contain personal data: store them encrypted and restrict access.
+- **D1 Time Travel** keeps point-in-time history (30 days on paid plans). Restore with `npx wrangler d1 time-travel restore earnmoney-db --timestamp <ISO time>`. Check the current bookmark first with `npx wrangler d1 time-travel info earnmoney-db`.
+- **Exports**: schedule `npx wrangler d1 export earnmoney-db --remote --output backup-YYYYMMDD.sql` (for example weekly, from a trusted machine or a scheduled CI job writing to private storage). Exports contain personal data: store them encrypted and restrict access.
 - **R2**: ad images are re-uploadable; enable bucket versioning or periodic copies if needed.
 - Test a restore into a scratch database before you need it.
 

@@ -17,7 +17,7 @@ Members buy a time-limited membership, watch verified sponsored ads, and earn re
 | Scheduled jobs | Worker cron every 15 min (expire memberships, end campaigns, clean sessions) |
 | Frontend | React 19, React Router 7, TanStack Query, Tailwind CSS 4, Recharts, Vite 8 |
 | Tests | Vitest 4 running inside the real Workers runtime with a real D1 (`@cloudflare/vitest-plugin`) |
-| CI/CD | GitHub Actions: type check, build, test, then D1 migrations and `wrangler deploy` on `main` |
+| CI/CD | GitHub Actions runs type check, build and tests; Cloudflare Workers Builds deploys `main` and applies D1 migrations |
 
 ## Project structure
 
@@ -57,7 +57,7 @@ Open http://localhost:5173. To create the first admin, go to `/admin/login`, cho
 
 In development, email and SMS codes are printed to the wrangler console and also returned in the API response, so you can test verification without a provider. This never happens when `ENVIRONMENT=production`.
 
-To run the production build locally exactly as Cloudflare serves it: `npm run preview` (http://localhost:8787).
+To run the built app locally exactly as Cloudflare serves it: `npm run preview` (http://localhost:8787).
 
 | Script | What it does |
 |---|---|
@@ -66,12 +66,12 @@ To run the production build locally exactly as Cloudflare serves it: `npm run pr
 | `npm test` | all tests in the Workers runtime |
 | `npm run typecheck` | `tsc -b` for worker, client and tests |
 | `npm run db:migrate:local` / `db:migrate:remote` | apply D1 migrations locally / to production |
-| `npm run deploy` | build and `wrangler deploy --env production` |
+| `npm run deploy` | build, deploy and apply production migrations (what Cloudflare runs) |
 
 ## Configuration
 
-**Non-secret variables** live in `wrangler.jsonc` (`vars`): `ENVIRONMENT`, `APP_URL`, `TURNSTILE_SITE_KEY`.
-**Secrets** are never in the repo. Locally they go in `.dev.vars` (git-ignored); in production, `npx wrangler secret put NAME --env production`. The full list with explanations is in [.dev.vars.example](.dev.vars.example):
+`wrangler.jsonc` is the production config. **Variables** `APP_URL` and `TURNSTILE_SITE_KEY` are set in the Cloudflare dashboard (kept across deploys by `keep_vars`).
+**Secrets** are never in the repo. Locally they go in `.dev.vars` (git-ignored, also overrides `ENVIRONMENT` to development); in production, in the dashboard as type Secret or with `npx wrangler secret put NAME`. The full list with explanations is in [.dev.vars.example](.dev.vars.example):
 
 | Secret | Needed for |
 |---|---|

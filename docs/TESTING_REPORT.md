@@ -6,7 +6,7 @@
 |---|---|
 | `npx tsc -b` (worker, client, tests) | passed, no errors |
 | `npx vite build` (production SPA) | passed |
-| `npx wrangler deploy --dry-run --env production` | passed (bundle and bindings resolve) |
+| `npx wrangler deploy --dry-run` | passed (bundle and bindings resolve) |
 | `npm test` | **5 files, 63 tests passed** |
 | Local smoke test (`wrangler dev`) | home page, SPA deep links, `/api/public/bootstrap`, `/api/public/packages`, register, member dashboard: all 200 |
 

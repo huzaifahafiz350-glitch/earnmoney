@@ -17,6 +17,7 @@ export default defineConfig(async () => {
             ADMIN_SETUP_TOKEN: "test-setup-token-123",
             UDDOKTAPAY_API_KEY: "test-uddokta-key",
             AD_NETWORK_CALLBACK_SECRET: "test-network-secret",
+            TURNSTILE_SECRET_KEY: "", // tests never call Cloudflare; ignore any local .dev.vars value
           },
         },
       }),

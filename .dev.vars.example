@@ -1,6 +1,12 @@
 # Copy to .dev.vars for local development (`cp .dev.vars.example .dev.vars`).
 # .dev.vars is git-ignored. NEVER commit real values.
-# In production set each of these with:  npx wrangler secret put <NAME> --env production
+# In production, set secrets in the Cloudflare dashboard (Worker → Settings → Variables and Secrets,
+# type "Secret") or with:  npx wrangler secret put <NAME>
+
+# Local-only overrides of the production defaults in wrangler.jsonc
+ENVIRONMENT=development
+APP_URL=http://localhost:5173
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
 
 # Required once, to create the first Super Admin at /admin/login ("First-time setup").
 # Use a long random string. The setup endpoint stops working as soon as one admin exists.
