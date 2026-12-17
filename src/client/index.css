@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-400: #34d399;
+  --color-brand-500: var(--brand, #10b981);
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-ink-950: #070b14;
+  --color-ink-900: #0b1220;
+  --color-ink-800: #111a2e;
+  --color-ink-700: #1a2540;
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
+  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes slide-up { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+}
+
+html[lang="bn"] body { font-family: "Hind Siliguri", "Inter", ui-sans-serif, system-ui, sans-serif; }
+body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-ink-950 dark:text-slate-100; }
+
+.card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-ink-900; }
+.input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 disabled:opacity-60 dark:border-white/15 dark:bg-ink-800 dark:text-slate-100; }
+.label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+.prose-content h2 { @apply mt-6 mb-2 text-xl font-semibold; }
+.prose-content h3 { @apply mt-4 mb-2 text-lg font-semibold; }
+.prose-content p { @apply my-3 leading-relaxed text-slate-600 dark:text-slate-300; }
+.prose-content ul { @apply my-3 list-disc space-y-1 pl-6 text-slate-600 dark:text-slate-300; }
+.prose-content ol { @apply my-3 list-decimal space-y-1 pl-6 text-slate-600 dark:text-slate-300; }
+.prose-content a { @apply text-brand-600 underline; }
+.hero-grid { background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.15) 1px, transparent 0); background-size: 24px 24px; }
